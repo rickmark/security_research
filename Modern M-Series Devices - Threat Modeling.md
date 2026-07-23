@@ -52,7 +52,7 @@ Effaceable
    14:d=1  hl=2 l=   3 prim: IA5STRING         :1.0
    19:d=1  hl=2 l=   1 prim: OCTET STRING      [HEX DUMP]:00
  ```
-This validates because it has no conflicting values, but at the same time isn't the same as having no policy.  I suspect this is the difference between those APTicket hash values as one is likely a concat of "" vs a concat of the above.
+This validates because it has no conflicting values, but at the same time isn't the same as having no policy.  I suspect this is the difference between those APTicket hash values as one is likely a concat of "" vs a concat of the above.  This is exactly how the long-term SKP can be fixated for a singular device.
 ## A Tale of Two Hashes
 Inside the `iSCPreboot` volume the path of `SystemRecovery` (Known as OTR or "one-true recovery") has subdirectories with the SHA384 of the BAA derived set of values.  One can observe here that one such directory is in fact a symbolic link to the other.  The only way that both "hashes" can be valid for the same result, are if the measurements above such derivation are valid in both cases.  Since the inner contents of the ticket are valid in one case but not the other, this implies that one case is a simple hash, the other may be a concatenation of something like the local policy or other value from NVRAM.  Inside of these folders the SHA384 of `apticket.der` matches the value of the folder name, meaning that the symbolic links reference an expected value that somehow differs, such as a different hardware measurement.
 ![[Screenshot 2026-07-23 at 1.43.30 PM.png]]
@@ -61,6 +61,72 @@ More interesting is the difference of these two values, where one is clearly a l
 It is in the opinion of this engineer that the `BNCH` (Boot Nonce Cryptographic Hash) should never be `DEADBEEF`.  The simplest interpretation of this, is that an invalid future OS version ticket is being placed to cause the system to "kick-back" to the prior version.  This prior version includes the restore ram-disk in it's values and so this kick-back validation isn't going through as complete a flow.  It also permits kicking into an update process 
 ### Dangers of APTicket Source
 No clear indicator for an APTicket exists to determine if it is to be used over USB for the bringup of recovery, or if its can be used untethered.  This means that if the version with `rdsk` or a factory boot spat is in fact persisted to disk, a non-secure bringup can occur.  While protections were added via BPR (boot progress register) to protect keys, this isn't really useful to ensure that disk boot and USB boot have separate types of ticket.
+### uCRT for Factory Process
+uCRT is typically based on the iCloud user of the device.  This means that it should be issued by iCloud services to a particular iCloud DSID.  This is an alternative "factory mode" user-certificate.
+```
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number: 4162779901080043035 (0x39c52a43c202fe1b)
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: CN=SEP Root CA, O=Apple Inc., ST=California
+        Validity
+            Not Before: Apr 25 23:45:47 2016 GMT
+            Not After : Jun 24 21:43:24 2029 GMT
+        Subject: ST=California, O=Apple Inc., CN=FDRDC-UCRT-SUBCA
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (256 bit)
+                pub:
+                    04:68:37:36:3b:f3:2b:b9:8b:cf:54:f6:94:6c:a4:
+                    7b:45:1c:e7:eb:a0:75:e3:ff:0a:a1:43:2c:10:36:
+                    fb:9c:79:06:10:c5:fa:78:2f:b4:81:2b:46:1d:ee:
+                    07:60:ca:cb:c9:67:1a:a7:5b:43:15:89:84:0f:29:
+                    06:43:7b:8c:d9
+                ASN1 OID: prime256v1
+                NIST CURVE: P-256
+        X509v3 extensions:
+            X509v3 Subject Key Identifier: 
+                B4:AA:3A:43:AD:1B:E5:7E:CE:0A:0C:38:1A:B5:D2:19:CB:95:35:B3
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+            X509v3 Authority Key Identifier: 
+                58:EF:D6:BE:C5:82:B0:54:CD:18:A6:84:AD:A2:F6:7B:7B:3A:7F:CF
+            X509v3 Key Usage: critical
+                Certificate Sign, CRL Sign
+            1.2.840.113635.100.6.44: critical
+                ..ucrt
+```
+It also appears to travel with `sdcrt.der` which is some form of SEP Delegation certificate (thereby allowing control of the SEP outside of the normal Apple controlled tree).  The issuer is Apple controlled, and permits the local BAA to control and load `sep-patches.im4`.  This is also interesting as it's passed via an OOB request.
+```
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number: 1766549755713 (0x19b4e921741)
+        Signature Algorithm: ecdsa-with-SHA384
+        Issuer: CN=Basic Attestation SEP App Sub CA1, O=Apple Inc., C=US
+        Validity
+            Not Before: Dec 23 04:15:55 2025 GMT
+            Not After : Dec 26 04:15:55 2025 GMT
+        Subject: CN=6c39cb7b6ffba094113555cd36d607cab022ea0a6547f22a01c0a584c199209c, OU=BAA Certification, O=Apple Inc., ST=California
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (384 bit)
+                pub:
+                    04:15:c7:88:7b:ad:a1:da:a3:34:5b:03:c9:3b:b2:
+                    ff:08:ff:dd:78:31:09:b0:78:f0:ae:ce:70:7e:d9:
+                    3c:e0:ee:af:c1:93:00:97:fe:6c:4f:c7:68:9e:39:
+                    38:2d:65:ef:39:b5:dc:31:be:dc:36:69:d2:bd:47:
+                    72:8c:8b:02:d7:a5:21:87:e5:77:32:45:e4:3f:08:
+                    70:d1:e9:75:1b:a9:f9:ec:9b:43:9b:f0:b4:3d:2b:
+                    2e:19:aa:71:d0:f3:17
+                ASN1 OID: secp384r1
+                NIST CURVE: P-384
+        X509v3 extensions:
+            X509v3 Authority Key Identifier: 
+                B3:E3:B6:45:5A:7B:D2:38:60:E3:75:94:0D:25:11:A5:D4:42:A1:9A
+```
+Effectively the system's trust hierarchy has been transitioned from one of Apple's controlled CAs to the inbuilt CA tree based on the BAA system.
 # Apple NAND Storage - NVMe NS1/2
  ![](https://documents.lucid.app/documents/758101db-dcff-4430-b6d6-12c2ad444fc4/pages/0_0?a=3056&x=-2317&y=-1539&w=2728&h=3053&store=1&accept=image%2F*&auth=LCA%2024f5f04963785c6daf4b330e2f2c76651120b1cfd2c83e500b4a458e012b3c05-ts%3D1784832848)
  
