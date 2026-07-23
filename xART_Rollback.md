@@ -4,9 +4,9 @@ Note: The firmware of the SEP is encrypted by Apple, performing proper reverse e
 
 Broad assumptions are made about modern macOS hardware.  One of which is that the hardware is only ever booted from consumer (or public developer) images.  The only known path to booting any non-consumer OS is to use either AppleInternal (Apple Store, GSX, Employee) tooling.  Because of this fact, the assumption is various security features hold as true, including the use of nonces or ART (anti-replay tokens).  Using FIPS mode uses what is known as a dRNG (deterministic random number generator).  This is stated in the FIPS specification is to ensure that the RNG function can be tested with repeated inputs as test values to assure correctness.  The conjunct here is that the inputs to the dRNG must themselves never be possible to control or alter.  The SEP contains a small region of EEPROM memory in a physically hardened location to prevent tampering, even in cases of physical access.  The combination of physical hardening and the dRNG would ordinarily mean if the dRNG is fed back it's own output, and the EEPROM was secure, that it would be impossible to control.  An example of such a process that would meet FIPS specification would be something along the lines of:
 
-> 	# Setup of the initial value at the factory
-> 	NONCE = 0
-> 	UID = <RANDOM SEQUENCE>
+> # Setup of the initial value at the factory
+> NONCE = 0
+> UID = <RANDOM SEQUENCE>
 
 While this is essentially a guess at the FIPS mode function, it would meet the base parameters of being hardware ID bound, deterministic, and would not leak the internal nonce value
 
