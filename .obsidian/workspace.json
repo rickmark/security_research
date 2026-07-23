@@ -1,0 +1,211 @@
+{
+  "main": {
+    "id": "66035ca78bfd8f12",
+    "type": "split",
+    "children": [
+      {
+        "id": "ab7b65e8c284700c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "c0939814cde24172",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Modern M-Series Devices - Threat Modeling.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Modern M-Series Devices - Threat Modeling"
+            }
+          },
+          {
+            "id": "b40a9d635c1f31b2",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Blah.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Blah"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "d0c860c9ecac672d",
+    "type": "split",
+    "children": [
+      {
+        "id": "16b48d2a4efaf377",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "a26025942583f467",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "792aaa9c3c12209c",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "a92ed1fcaf964619",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "e21bc0cdaeae95a9",
+    "type": "split",
+    "children": [
+      {
+        "id": "de59de0e12ab3802",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "a60aa6e4553c45cf",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Modern M-Series Devices - Threat Modeling.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for Modern M-Series Devices - Threat Modeling"
+            }
+          },
+          {
+            "id": "49837ffd313bb1bb",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Modern M-Series Devices - Threat Modeling.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from Modern M-Series Devices - Threat Modeling"
+            }
+          },
+          {
+            "id": "b52c52b8fc461625",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "06d8b7060e34a733",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "388a9aa00b9f8541",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Modern M-Series Devices - Threat Modeling.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of Modern M-Series Devices - Threat Modeling"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "c0939814cde24172",
+  "lastOpenFiles": [
+    "Blah.md",
+    "Modern M-Series Devices - Threat Modeling.md",
+    "Screenshot 2026-07-23 at 2.01.03 PM.png",
+    "Screenshot 2026-07-23 at 1.51.15 PM.png",
+    "Screenshot 2026-07-23 at 1.43.30 PM.png",
+    "images/M1 Security Threat Model - Page 1.png",
+    "images/Screenshot 2026-07-23 at 1.29.25 PM.png",
+    "images/Screenshot 2026-07-23 at 1.19.30 PM.png",
+    "images"
+  ]
+}
