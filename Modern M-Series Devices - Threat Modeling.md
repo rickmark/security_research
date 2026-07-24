@@ -129,4 +129,6 @@ Certificate:
 Effectively the system's trust hierarchy has been transitioned from one of Apple's controlled CAs to the inbuilt CA tree based on the BAA system.
 # Apple NAND Storage - NVMe NS1/2
  ![](https://documents.lucid.app/documents/758101db-dcff-4430-b6d6-12c2ad444fc4/pages/0_0?a=3056&x=-2317&y=-1539&w=2728&h=3053&store=1&accept=image%2F*&auth=LCA%2024f5f04963785c6daf4b330e2f2c76651120b1cfd2c83e500b4a458e012b3c05-ts%3D1784832848)
- 
+# DataCenter vs Factory Trust
+
+T6041-SDOM1-TssLive-ManifestKey-RevA-DataCenter
