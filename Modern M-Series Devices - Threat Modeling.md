@@ -1,4 +1,6 @@
-Note: The firmware of the SEP is encrypted by Apple, performing proper reverse engineering isn't possible without a plain version, and none such exists for Apple M based devices, portions can be derived from prior versions for iDevices.
+> Note: The firmware of the SEP is encrypted by Apple, performing proper reverse engineering isn't possible without a plain version, and none such exists for Apple M based devices, portions can be derived from prior versions for iDevices.
+
+> The largest indicator of a smoking gun is contained in this repo @ `deadbeef_apticket.der` as it is a signature that is valid from `T6041-SDOM1-TssLive-ManifestKey-RevA-DataCenter` for an `SEPNonce` of `DEADBEEF00000000000000000000000000000000`
 # Overview
 Broad assumptions are made about modern macOS hardware.  One of which is that the hardware is only ever booted from consumer (or public developer) images.  The only known path to booting any non-consumer OS is to use either AppleInternal (Apple Store, GSX, Employee) tooling.  Because of this fact, the assumption is various security features hold as true, including the use of nonces or ART (anti-replay tokens) and UID uniqueness.
 ### SEP Patching
